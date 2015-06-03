@@ -28,6 +28,10 @@ IRQs are always checked after each instruction is retired. If an IRQ is handled,
 Program Counter (`mepc`) contains the address of the next instruction to be executed.
 The `ERET` instruction can be executed from a trap handler to return control to this address.
 
+The trap vector offset for external IRQs is `mtvec + 0x080`.
+Although user-mode is not supported, it is recommended that the trap handler not
+overlap with the trap vector designated for user-mode traps.
+
 When an external IRQ is handled, the Machine Cause Register (`mcause`) will have bit 31 set, indicating an interrupt,
 and the exception code (the lowest four bits of this register) will be 15 (`1111`). The source of the external interrupt
 can be determined by interacting with the Interrupt Controller.
