@@ -36,7 +36,7 @@ When an external IRQ is handled, the Machine Cause Register (`mcause`) will have
 and the exception code (the lowest four bits of this register) will be 15 (`1111`). The source of the external interrupt
 can be determined by interacting with the Interrupt Controller.
 
-For more information on external interrupts, refer to the documentation on the (interrupt controller)[Interrupt Controller].
+For more information on external interrupts, refer to the documentation on the [interrupt controller](Interrupt Controller).
 
 ## Memory Map
 
