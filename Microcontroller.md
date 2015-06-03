@@ -50,3 +50,4 @@ The processor does not support virtual memory. However, a [memory protection uni
 - `0x4000 0000` to `0x4FFF FFFF`: low-speed peripherals
 - `0x5000 0000` to `0x5FFF FFFF`: high-speed peripherals
 - `0xE000 0000` to `0xEFFF FFFF`: local system devices (interrupt controller, MPU, timers, etc.)
+  - `0xEA00 0000` to `0xEA00 0FFF`: [memory protection unit](Memory Protection Unit)
