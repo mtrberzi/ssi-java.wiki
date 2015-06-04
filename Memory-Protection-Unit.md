@@ -61,3 +61,7 @@ For forward compatibility, 0s should be written to all reserved bits.
   However, protection will not be applied unless the MPU is enabled
   (in register `MPU_CSR`).
   - Writing a 0 to this bit disables protection on this memory region.
+
+## `0xEA00 000C`, `0xEA00 0010`: Region 1 Base Address and Region 1 Configuration
+
+There are 32 corresponding pairs of Region Base Address and Region Configuration registers.
