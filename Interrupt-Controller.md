@@ -11,8 +11,10 @@ The Interrupt Controller is mapped into memory at addresses
 
 The Interrupt Controller supports up to 32 peripheral interrupts.
 Each interrupt can be given a different, not necessarily unique, priority.
+When multiple interrupts are pending, the interrupt with the lowest
+priority is selected.
 If two or more interrupts with the same priority are pending simultaneously,
-the lowest numbered interrupt has priority.
+the lowest numbered interrupt is selected.
 
 # Registers
 
