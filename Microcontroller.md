@@ -18,12 +18,6 @@ address will cause a trap with exception code 0 ("instruction address misaligned
 
 ## Interrupt Extensions
 
-Bit 9 of the Machine Interrupt-Pending (`mip`) register is the `IRQP` (external IRQ pending) bit.
-It is 1 when the external interrupt controller has a pending interrupt request.
-
-Similarly, bit 9 of the Machine Interrupt-Enable (`mie`) register is the `IRQE` (external IRQ enabled) bit.
-Setting it to 0 prevents external IRQs from causing traps. 
-
 IRQs are always checked after each instruction is retired. If an IRQ is handled, the Machine Exception
 Program Counter (`mepc`) contains the address of the next instruction to be executed.
 The `ERET` instruction can be executed from a trap handler to return control to this address.
