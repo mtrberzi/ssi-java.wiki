@@ -35,7 +35,7 @@ For forward compatibility, 0s should be written to all reserved bits.
   this bit is next set to 1.
 - Bits 30 - 5: reserved
 - Bits 4 - 0: current interrupt
-  - This field is write-only.
+  - This field is read-only.
   - The value in this field, interpreted as a five-bit unsigned integer,
   gives the number of the highest priority pending interrupt. If no 
   enabled interrupts are currently pending, this value is undefined.
