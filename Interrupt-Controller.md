@@ -60,7 +60,7 @@ to the processor if it becomes enabled again.
 This register is read-only.
 Each bit in this register corresponds to a hardware interrupt line.
 If interrupt N is currently pending
-(asserted and enabled), then bit N reads as 1; 
+(regardless of whether it is enabled), then bit N reads as 1; 
 otherwise, bit N reads as 0.
 
 ## `0xEA00 100C`: Interrupt Acknowledge Register (`PIC_IAR`)
