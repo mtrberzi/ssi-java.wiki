@@ -24,7 +24,7 @@ The `ERET` instruction can be executed from a trap handler to return control to 
 
 As only Machine Mode is supported, external IRQs are expected to be checked
 in the "Trap from machine mode" vector starting at
-`mtvec + 0x0C0`.
+`0x000001C0`.
 
 When an external IRQ is handled, the Machine Cause Register (`mcause`) will have bit 31 set, indicating an interrupt,
 and the exception code (the lowest four bits of this register) will be 15 (`1111`). The source of the external interrupt
