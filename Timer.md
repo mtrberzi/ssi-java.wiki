@@ -18,14 +18,7 @@ Register addresses are given as offsets from the timer base address.
 
 ## `0x0`: Control Register (`TIMERn_CTRL`)
 
-- Bit 7: Match Enable
-  - 0 after reset.
-  - Writing a 1 to this bit causes an interrupt request to be
-  generated when the value in the Counter Register
-  becomes equal to the value in the Match Register
-  (provided that interrupts are enabled and that this specific
-  interrupt is also enabled).
-  - Writing a 0 to this bit disables the Match Register.
+- Bits 31 - 7: reserved
 - Bits 6 - 4: Prescaler Period
   - 000 after reset.
   - This field is interpreted as a 3-bit unsigned integer.
