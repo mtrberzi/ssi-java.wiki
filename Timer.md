@@ -52,11 +52,52 @@ Register addresses are given as offsets from the timer base address.
 
 ## `0x4`: Counter Register (`TIMERn_COUNT`)
 
+- 0 after reset.
+- This register holds the current value of the counter.
+- Due to the synchronous nature of bus accesses on this platform,
+it is safe to read or write this register at any time.
+
 ## `0x8`: Reload Register (`TIMERn_RELOAD`)
+
+- 0 after reset.
+- This register holds the reload value for the counter.
+- When the counter overflows (increases past `0xFFFF FFFF`),
+if Auto-Reload is enabled in the Control Register,
+the counter is reset to this value. Otherwise it is reset to 0.
 
 ## `0xC`: Match Register (`TIMERn_MATCH`)
 
+- 0 after reset.
+- This register holds a comparison value for the match logic.
+- When the value of the Counter Register becomes equal to the
+value in this register, an interrupt request is generated
+if the corresponding interrupt is enabled.
+
 ## `0x10`: Interrupt Enable Register (`TIMERn_IE`)
+
+- Bit 1: Match Interrupt Enable
+  - 0 after reset.
+  - Writing a 1 to this bit enables generation of an interrupt request
+  when the value in the Counter Register becomes equal to the value
+  in the Match Register.
+  - Writing a 0 to this bit suppresses generation of this interrupt request.
+- Bit 0: Overflow Interrupt Enable
+  - 0 after reset.
+  - Writing a 1 to this bit enables generation of an interrupt request
+  when the value in the Counter Register would be increased past the
+  maximum (`0xFFFF FFFF`).
+  - Writing a 0 to this bit suppresses generation of this interrupt request.
 
 ## `0x14`: Interrupt Pending Register (`TIMERn_IP`)
 
+This register is read-only.
+
+- Bit 1: Match Interrupt Pending
+- Bit 0: Overflow Interrupt Pending
+
+## `0x18`: Interrupt Acknowledge Register (`TIMERn_IA`)
+
+This register is write-only.
+
+- Bit 1: Match Interrupt Acknowledge
+- Bit 0: Overflow Interrupt Acknowledge
