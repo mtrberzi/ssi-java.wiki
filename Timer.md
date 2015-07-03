@@ -91,6 +91,8 @@ if the corresponding interrupt is enabled.
 ## `0x14`: Interrupt Pending Register (`TIMERn_IP`)
 
 This register is read-only.
+If a given interrupt is currently pending (asserted and enabled),
+then the corresponding bit reads as 1; otherwise, it reads as 0.
 
 - Bit 1: Match Interrupt Pending
 - Bit 0: Overflow Interrupt Pending
@@ -98,6 +100,10 @@ This register is read-only.
 ## `0x18`: Interrupt Acknowledge Register (`TIMERn_IA`)
 
 This register is write-only.
+Writing a 1 to a given bit acknowledges the corresponding
+interrupt and, if no other interrupts are pending, clears the interrupt request.
+Writing 0 has no effect, as does writing a 1 to a bit corresponding
+to an interrupt that is not pending.
 
 - Bit 1: Match Interrupt Acknowledge
 - Bit 0: Overflow Interrupt Acknowledge
