@@ -1,0 +1,1 @@
+The serial transceiver allows the microcontroller to communicate with other microcontrollers, send commands to some peripherals, and display debugging information to a text console.
