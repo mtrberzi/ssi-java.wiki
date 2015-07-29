@@ -19,29 +19,59 @@ Register addresses are given as offsets from the serial transceiver base address
 
 ## : Line Control Register
 
+- Bit 31: Automatic Transmit Flow Control
+- Bit 30: Automatic Receive Flow Control
 - Bit 1: Ready To Send
 - Bit 0: Clear To Send
 
 ## : Line Status Register
 
+This register is read-only.
+
+- Bit 31: Carrier Detect Status
+  - This bit will be read as 1 if a data cable is connected to this transceiver and to a remote transceiver,
+    and the remote transceiver is powered on. Otherwise it will be read as 0.
 - Bit 1: Remote Ready To Send
 - Bit 0: Remote Clear To Send
 
-## : FIFO Control Register
+## : Buffer Control Register
 
-- Bits 31 - 28: reserved
-- Bits 27 - 16: Transmit FIFO Threshold
-- Bits 15 - 12: reserved
-- Bits 11 - 0: Receive FIFO Threshold
+- Bit 31: Flush Transmit Buffer
+  - Writing a 1 to this bit immediately discards the contents of the transmit buffer.
+- Bits 30 - 28: reserved
+- Bits 27 - 16: Transmit Buffer Threshold
+  - This value is interpreted as a 12-bit unsigned integer N.
+  - If the Transmit Threshold Interrupt is enabled, an interrupt request will be raised
+    when there are N or fewer characters in the transmit buffer.
+- Bit 15: Flush Receive Buffer
+  - Writing a 1 to this bit immediately discards the contents of the receive buffer.
+- Bits 14 - 12: reserved
+- Bits 11 - 0: Receive Buffer Threshold
+  - This value is interpreted as a 12-bit unsigned integer N.
+  - If the Receive Threshold Interrupt is enabled, an interrupt request will be raised
+    when there are N+1 or more characters in the receive buffer.
 
-## : FIFO Status Register
+## : Transmit Buffer Status Register
 
 This register is read-only.
 
-- Bits 31 - 28: reserved
-- Bits 27 - 16: Transmit FIFO Capacity
-- Bits 15 - 12: reserved
-- Bits 11 - 0: Receive FIFO Capacity
+- Bits 31 - 13: reserved
+- Bits 12 - 0: Transmit Buffer Capacity
+  - This field is interpreted as a 13-bit unsigned integer.
+  - The value in this field counts the number of characters waiting to be sent
+    from the transmit buffer.
+  - The value in this field will always be between 0 and 4096, inclusive.
+
+## : Receive Buffer status Register
+
+This register is read-only.
+
+- Bits 31 - 13: reserved
+- Bits 12 - 0: Receive Buffer Capacity
+  - This field is interpreted as a 13-bit unsigned integer.
+  - The value in this field counts the number of characters waiting to be read
+    from the receive buffer.
+  - The value in this field will always be between 0 and 4096, inclusive.
 
 ## : Interrupt Enable Register
 
@@ -51,11 +81,13 @@ This register is read-only.
 
 ## : Interrupt Status Register
 
+This register is read-only.
+
 ## : Transceiver Period Register
 
-- Bits 31 - 16: reserved
-- Bits 15 - 0: clock divider
-  - This field is interpreted as a 16-bit unsigned integer N.
+- Bits 31 - 0: clock divider
+  - This field is interpreted as a 32-bit unsigned integer N.
   - The transceiver will send the next available character in the
-  transmit buffer every N clock cycles, and will place a character
-  into the receive buffer (if one is available) every N clock cycles.
+  transmit buffer every N+1 clock cycles, and will place a character
+  into the receive buffer (if one is available) every N+1 clock cycles.
+  - Writing any value to this register resets the 
