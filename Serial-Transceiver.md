@@ -17,14 +17,14 @@ Register addresses are given as offsets from the serial transceiver base address
 
 ## `0x0` (read): Receive Data Register
 
-## : Line Control Register
+## `0x4`: Line Control Register
 
 - Bit 31: Automatic Transmit Flow Control
 - Bit 30: Automatic Receive Flow Control
 - Bit 1: Ready To Send
 - Bit 0: Clear To Send
 
-## : Line Status Register
+## `0x8`: Line Status Register
 
 This register is read-only.
 
@@ -34,7 +34,7 @@ This register is read-only.
 - Bit 1: Remote Ready To Send
 - Bit 0: Remote Clear To Send
 
-## : Buffer Control Register
+## `0xC`: Buffer Control Register
 
 - Bit 31: Flush Transmit Buffer
   - Writing a 1 to this bit immediately discards the contents of the transmit buffer.
@@ -51,7 +51,7 @@ This register is read-only.
   - If the Receive Threshold Interrupt is enabled, an interrupt request will be raised
     when there are N+1 or more characters in the receive buffer.
 
-## : Transmit Buffer Status Register
+## `0x10`: Transmit Buffer Status Register
 
 This register is read-only.
 
@@ -62,7 +62,7 @@ This register is read-only.
     from the transmit buffer.
   - The value in this field will always be between 0 and 4096, inclusive.
 
-## : Receive Buffer status Register
+## `0x14`: Receive Buffer status Register
 
 This register is read-only.
 
@@ -73,17 +73,17 @@ This register is read-only.
     from the receive buffer.
   - The value in this field will always be between 0 and 4096, inclusive.
 
-## : Interrupt Enable Register
+## `0x18`: Interrupt Enable Register
 
 - Bit 2: Modem Status Interrupt
 - Bit 1: Transmit Threshold Interrupt
 - Bit 0: Receive Threshold Interrupt
 
-## : Interrupt Status Register
+## `0x1C`: Interrupt Status Register
 
 This register is read-only.
 
-## : Transceiver Period Register
+## `0x20`: Transceiver Period Register
 
 - Bits 31 - 0: clock divider
   - This field is interpreted as a 32-bit unsigned integer N.
