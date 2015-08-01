@@ -83,6 +83,10 @@ This register is read-only.
 
 This register is read-only.
 
+- Bit 2: Modem Status Interrupt Asserted
+- Bit 1: Transmit Threshold Interrupt Asserted
+- Bit 0: Receive Threshold Interrupt Asserted
+
 ## `0x20`: Transceiver Period Register
 
 - Bits 31 - 0: clock divider
@@ -90,4 +94,4 @@ This register is read-only.
   - The transceiver will send the next available character in the
   transmit buffer every N+1 clock cycles, and will place a character
   into the receive buffer (if one is available) every N+1 clock cycles.
-  - Writing any value to this register resets the 
+  - Writing any value to this register resets the current transceiver period.
