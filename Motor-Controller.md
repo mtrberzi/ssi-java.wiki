@@ -28,10 +28,10 @@ This register is read-only.
 
 ## `0x4A00 000C`: Master Throttle Register
 
-- Bit 32: reserved
-- Bits 31 - 0: Throttle Absolute Value
-  - This field is interpreted as a 31-bit unsigned integer.
-  - The value of this field is `0x7FFF FFFF` after reset.
+- Bit 32 - 15: reserved
+- Bits 14 - 0: Throttle Absolute Value
+  - This field is interpreted as a 15-bit unsigned integer.
+  - The value of this field is `0x7FFF` after reset.
   - The absolute power level of all motors will be limited to at most the value in this field
     (regardless of direction).
 
@@ -45,19 +45,21 @@ This register is read-only.
 
 ## `0x4A00 0018`: Motor 0 Control Register
 
-- This register is interpreted as a 32-bit signed (two's-complement) integer.
-- The value of this register is 0 after reset.
-- This register controls the power level and direction of motor 0.
-- Positive integers correspond to forward power.
-- Negative integers correspond to reverse power.
-- A value of 0 corresponds to zero power.
+- Bits 31 - 16: reserved
+- Bits 15 - 0: motor power level
+  - This field is interpreted as a 16-bit signed (two's-complement) integer.
+  - The value of this field is 0 after reset.
+  - This field controls the power level and direction of motor 0.
+  - Positive integers correspond to forward power.
+  - Negative integers correspond to reverse power.
+  - A value of 0 corresponds to zero power.
 
 ## `0x4A00 001C`: Motor 0 Throttle Register
 
-- Bit 32: reserved
-- Bits 31 - 0: Throttle Absolute Value
-  - This field is interpreted as a 31-bit unsigned integer.
-  - The value of this field is `0x7FFF FFFF` after reset.
+- Bits 31 - 15: reserved
+- Bits 14 - 0: Throttle Absolute Value
+  - This field is interpreted as a 15-bit unsigned integer.
+  - The value of this field is `0x7FFF` after reset.
   - The absolute power level of motor 0 will be limited to the smaller of the value in this field
     and the value in the Master Throttle Register
     (regardless of direction).
