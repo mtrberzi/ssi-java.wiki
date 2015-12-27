@@ -34,21 +34,7 @@ For more information on external interrupts, refer to the documentation on the [
 
 ## Memory Map
 
-The actual position and extent of some memory regions may differ from what is shown here,
-depending on the peripherals and hardware installed on any particular CPU platform.
-
-The processor does not support virtual memory. However, a [memory protection unit](Memory Protection Unit) is available on all devices.
-
-- `0x0000 0000` to `0x0FFF FFFF`: program ROM
-- `0x1000 0000` to `0x1FFF FFFF`: local SRAM
-- `0x4000 0000` to `0x4FFF FFFF`: low-speed peripherals
-  - `0x4A00 0000` to `0x4A00 0FFF`: motor controller
-- `0x5000 0000` to `0x5FFF FFFF`: high-speed peripherals
-- `0xE000 0000` to `0xEFFF FFFF`: local system devices (interrupt controller, MPU, timers, etc.)
-  - `0xE900 0000` to `0xE900 0FFF`: [timer 0](Timer)
-  - `0xEA00 0000` to `0xEA00 0FFF`: [memory protection unit](Memory Protection Unit)
-  - `0xEA00 1000` to `0xEA00 1FFF`: [interrupt controller](Interrupt Controller)
-
+(content moved to new wiki)
 
 ## Interrupt Request Map
 
