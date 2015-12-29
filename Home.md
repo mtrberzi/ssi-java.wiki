@@ -1,1 +1,1 @@
-Welcome to the Scarlet Sky Initiative wiki!
+Content is currently being moved to the new off-site wiki.
